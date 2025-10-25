@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Class Work</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            min-width: 500px;
+            border: 2px solid black;
+            text-align: center;
+            font-family: 'courier new';
+            background-color: rgb(13, 215, 246);
+            margin: auto;
+        }
+
+        thead {
+            border: 2px solid black;
+            color: indigo;
+            border-radius: 50px;
+        }
+
+        thead tr th {
+            font-size: 25px;
+            font-weight: bolder;
+            text-align: center;
+            padding: 5px;
+        }
+
+        input[type="button"] {
+            border-radius: 25px;
+            background-color: rgb(243, 148, 243);
+            color: white;
+            border: 2px solid indigo;
+            width: 80%;
+            font-weight: bolder;
+            font-size: 20px;
+            line-height: 20px;
+            margin: 5px;
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        input[type="text"] {
+            border-radius: 25px;
+            text-align: right;
+            background-color: white;
+            border: 1px solid indigo;
+            width: 90%;
+            color: indigo;
+            font-weight: bolder;
+            font-size: 20px;
+            line-height: 20px;
+            margin: 5px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <table>
+        <thead>
+            <tr>
+                <th colspan="4">JavaScript Calculator</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <!-- clear button -->
+                <td><input type="button" value="AC" onclick="Clear()"/> </td>
+                
+                <!-- display screen -->
+                <td colspan="3"><input type="text" id="output" readonly/></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="+" onclick="Display('+')"/> </td>
+                <td><input type="button" value="1" onclick="Display('1')"/> </td>
+                <td><input type="button" value="2" onclick="Display('2')"/> </td>
+                <td><input type="button" value="3" onclick="Display('3')"/> </td>
+            </tr>
+            <tr>
+                <td><input type="button" value="-" onclick="Display('-')"/> </td>
+                <td><input type="button" value="4" onclick="Display('4')"/> </td>
+                <td><input type="button" value="5" onclick="Display('5')"/> </td>
+                <td><input type="button" value="6" onclick="Display('6')"/> </td>
+            </tr>
+            <tr>
+                <td><input type="button" value="*" onclick="Display('*')"/> </td>
+                <td><input type="button" value="7" onclick="Display('7')"/> </td>
+                <td><input type="button" value="8" onclick="Display('8')"/> </td>
+                <td><input type="button" value="9" onclick="Display('9')"/> </td>
+            </tr>
+            <tr>
+                <td><input type="button" value="/" onclick="Display('/')"/> </td>
+                <td><input type="button" value="." onclick="Display('.')"/> </td>
+                <td><input type="button" value="0" onclick="Display('0')"/> </td>
+                <!-- Calculate and show result -->
+                <td><input type="button" value="=" onclick="Calculate()"/> </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // Function to display values
+        function Display(val) {
+            document.getElementById("output").value += val;
+        }
+
+        // Function to calculate result
+        function Calculate() {
+            let exp = document.getElementById("output").value;
+            try {
+                let result = eval(exp);
+                document.getElementById("output").value = result;
+            } catch (error) {
+                document.getElementById("output").value = "Error";
+            }
+        }
+
+        // Function to clear display
+        function Clear() {
+            document.getElementById("output").value = "";
+        }
+    </script>
+
+</body>
+</html>
+
